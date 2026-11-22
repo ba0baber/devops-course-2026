@@ -1,0 +1,12 @@
+site_name: DevOps Operations Handbook
+site_description: Учебная документация по проверке и публикации изменений
+site_author: "Варвара Есина"
+repo_name: ba0baber/devops-course-2026
+repo_url: https://github.com/ba0baber/devops-course-2026
+theme:
+  name: mkdocs
+  locale: ru
+nav:
+  - Главная: index.md
+  - Эксплуатация: runbook.md
+  - Журнал инцидентов: incidents.md
