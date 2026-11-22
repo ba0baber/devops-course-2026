@@ -1,6 +1,6 @@
 ---
 app_image: "ghcr.io/ba0baber/devops-ci-app"
-app_tag: "a0850f0ce43648e58cc57a7765cc5e4bbbe59c46"
+app_tag: "25bfa33ec2bde84e0b8394c72853d2db0f611132"
 app_container_name: "devops-ci-app"
 app_host_port: 5000
 app_internal_port: 5000
