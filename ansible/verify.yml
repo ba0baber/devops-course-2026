@@ -1,0 +1,28 @@
+---
+- name: Verify deployed configuration
+  hosts: vm
+  become: true
+  gather_facts: true
+  tasks:
+    - name: Check SSH effective configuration
+      ansible.builtin.command: sshd -T
+      register: sshd_effective
+      changed_when: false
+
+    - name: Assert SSH hardening
+      ansible.builtin.assert:
+        that:
+          - "'passwordauthentication no' in sshd_effective.stdout"
+          - "'permitrootlogin no' in sshd_effective.stdout"
+
+    - name: Check public application health
+      ansible.builtin.uri:
+        url: http://127.0.0.1/health
+        return_content: true
+      register: public_health
+
+    - name: Assert application health
+      ansible.builtin.assert:
+        that:
+          - public_health.status == 200
+          - public_health.json.status == "ok"
